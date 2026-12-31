@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: proper-edu-ai-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-helium
+      - key: GEMINI_SETTINGS_MODEL
+        value: gemini-4-carbon
+      - key: CENTER_NAME
+        value: Proper o'quv markazi
+      - key: OPERATOR_TITLE
+        value: Proper o'quv markazi operatori
+      - key: ADMIN_GROUP_ID
+        value: "-1005907628800"
+      - key: ADMIN_TOPIC_TEACHERS_ID
+        value: "2"
+      - key: ADMIN_TOPIC_COMPLAINTS_ID
+        value: "4"
+      - key: ADMIN_TOPIC_GROUPS_ID
+        value: "6"
+      - key: ADMIN_TOPIC_AI_ID
+        value: "11"
+      - key: ADMIN_TOPIC_SETTINGS_ID
+        value: "44"
+      - key: STUDENT_GROUP_IDS
+        value: "-5269831714,-100990022002,-100990033003"
+      - key: EXCLUDED_USER_IDS
+        value: "8079111224,7596215522"
+      - key: ANTI_SLEEP_INTERVAL_MIN
+        value: "10"
+      - key: TIMEZONE
+        value: Asia/Tashkent
